@@ -1,18 +1,108 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Weather App</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Check current weather conditions and a five-day forecast for any city.">
+  <title>Weather App | SkyCast</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2>Weather App</h2>
+  <main class="weather-container">
 
-<input type="text" id="city" placeholder="Enter city name">
-<button onclick="getWeather()">Check Weather</button>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">☀️</span>
+        <h1>SkyCast</h1>
+      </div>
+      <p>Your personal weather companion</p>
+    </header>
 
-<p id="output"></p>
+    <section class="search-section">
+      <form id="weatherForm" class="search-box">
+        <input
+          type="text"
+          id="city"
+          placeholder="Enter city name..."
+          aria-label="Enter city name"
+          required
+        >
+        <button type="submit" id="searchBtn">Search</button>
+      </form>
 
-<script src="script.js"></script>
+      <button class="location-btn" id="locationBtn">
+        📍 Use My Current Location
+      </button>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">
+      Search for a city to see its weather.
+    </p>
+
+    <section id="weatherContent" class="weather-content" hidden>
+
+      <div class="current-weather">
+        <div class="weather-heading">
+          <div>
+            <p class="small-label">CURRENT WEATHER</p>
+            <h2 id="cityName">City Name</h2>
+            <p id="weatherDate">Date</p>
+          </div>
+
+          <div class="main-weather-icon" id="weatherIcon">☀️</div>
+        </div>
+
+        <div class="temperature-section">
+          <h3 id="temperature">--°C</h3>
+          <p id="description">Weather condition</p>
+          <p id="feelsLike">Feels like --°C</p>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail-card">
+            <span>💧</span>
+            <div>
+              <p>Humidity</p>
+              <h3 id="humidity">--%</h3>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <span>🌬️</span>
+            <div>
+              <p>Wind Speed</p>
+              <h3 id="windSpeed">-- km/h</h3>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <span>🌡️</span>
+            <div>
+              <p>Feels Like</p>
+              <h3 id="feelsDetail">--°C</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="forecast-section">
+        <h2>5-Day Forecast</h2>
+
+        <div class="forecast-grid" id="forecastGrid">
+        </div>
+      </section>
+
+    </section>
+
+    <footer>
+      <p>Weather data powered by Open-Meteo.</p>
+      <p>Designed with ❤️ using HTML, CSS and JavaScript.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
